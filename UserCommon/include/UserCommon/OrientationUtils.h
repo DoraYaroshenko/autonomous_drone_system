@@ -2,7 +2,7 @@
 
 #include <Common/Types.h>
 
-namespace user_common_330371063_324976703 {
+namespace user_common_team {
 
 struct Direction3D {
     double dx;
@@ -33,4 +33,4 @@ public:
     }
 };
 
-} // namespace user_common_330371063_324976703
+} // namespace user_common_team

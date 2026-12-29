@@ -1,4 +1,4 @@
-add_executable(simulator_330371063_324976703 
+add_executable(simulator_team 
     src/main.cpp
     src/MockLidar.cpp
     src/MockGPS.cpp
@@ -19,7 +19,7 @@ add_executable(simulator_330371063_324976703
     ../UserCommon/src/OrientationUtils.cpp
 )
 
-target_include_directories(simulator_330371063_324976703 PRIVATE
+target_include_directories(simulator_team PRIVATE
     include
     common_simulator/include
     ../UserCommon/include
@@ -28,7 +28,9 @@ target_include_directories(simulator_330371063_324976703 PRIVATE
 
 find_package(TinyNPY CONFIG REQUIRED)
 find_package(yaml-cpp CONFIG REQUIRED)
-target_link_libraries(simulator_330371063_324976703 common::common ${CMAKE_DL_LIBS} TinyNPY::TinyNPY yaml-cpp::yaml-cpp)
+target_link_libraries(simulator_team common::common ${CMAKE_DL_LIBS} TinyNPY::TinyNPY yaml-cpp::yaml-cpp)
 
 # Export symbols for dynamic plugins
-set_target_properties(simulator_330371063_324976703 PROPERTIES ENABLE_EXPORTS TRUE)
+set_target_properties(simulator_team PROPERTIES ENABLE_EXPORTS TRUE)
+
+drone_warnings(simulator_team)

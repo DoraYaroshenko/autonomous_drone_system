@@ -2,7 +2,7 @@
 
 #include <string_view>
 
-namespace user_common_330371063_324976703 {
+namespace user_common_team {
 namespace ErrorCodes {
 
 constexpr std::string_view DRONE_STEP_ERROR = "DRONE_STEP_ERROR"; //pointer to start of chracter array and size, doesn't allocate memory
@@ -13,4 +13,4 @@ constexpr std::string_view MISSION_EXCEPTION = "MISSION_EXCEPTION";
 constexpr std::string_view SIMULATION_RUN_ERROR = "SIMULATION_RUN_ERROR";
 
 } // namespace ErrorCodes
-} // namespace user_common_330371063_324976703
+} // namespace user_common_team

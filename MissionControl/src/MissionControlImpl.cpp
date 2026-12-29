@@ -10,12 +10,12 @@
 
 #include "MissionControl/DroneControlImpl.h"
 
-namespace mission_control_330371063_324976703 {
+namespace mission_control_team {
 using namespace common;
 
-using namespace user_common_330371063_324976703;
+using namespace user_common_team;
 
-MissionControlImpl_330371063_324976703::MissionControlImpl_330371063_324976703(common::MissionControlDependencies deps)
+MissionControlImpl_team::MissionControlImpl_team(common::MissionControlDependencies deps)
     : mission_(deps.mission_config),
       drone_(deps.drone_config),
       output_map_(deps.output_map),
@@ -26,7 +26,7 @@ MissionControlImpl_330371063_324976703::MissionControlImpl_330371063_324976703(c
           deps.output_map, deps.mapping_algorithm);
 }
 
-void MissionControlImpl_330371063_324976703::recordError(const std::string& errorCode, const std::string& message, common::types::MissionRunResult& result, const std::string& logMessage) const {
+void MissionControlImpl_team::recordError(const std::string& errorCode, const std::string& message, common::types::MissionRunResult& result, const std::string& logMessage) const {
     std::filesystem::path error_log_path = output_map_file_;
     error_log_path.replace_extension(".error");
     std::ofstream error_log(error_log_path, std::ios::app);
@@ -38,7 +38,7 @@ void MissionControlImpl_330371063_324976703::recordError(const std::string& erro
     result.errors.push_back(common::types::ErrorRef{errorCode, message});
 }
 
-void MissionControlImpl_330371063_324976703::executeMissionLoop(common::types::MissionRunResult& result) {
+void MissionControlImpl_team::executeMissionLoop(common::types::MissionRunResult& result) {
     while (drone_control_->state().step_index < mission_.max_steps) {
         std::size_t step = drone_control_->state().step_index;
         try {
@@ -52,7 +52,7 @@ void MissionControlImpl_330371063_324976703::executeMissionLoop(common::types::M
 
             if (step_result.status == common::types::DroneStepStatus::Error) {
                 result.steps = step + 1;
-                recordError(std::string(user_common_330371063_324976703::ErrorCodes::DRONE_STEP_ERROR), 
+                recordError(std::string(user_common_team::ErrorCodes::DRONE_STEP_ERROR), 
                             step_result.message, 
                             result, 
                             "Step " + std::to_string(step) + ": ERROR - " + step_result.message);
@@ -67,7 +67,7 @@ void MissionControlImpl_330371063_324976703::executeMissionLoop(common::types::M
             
             // 1. Check if the drone went out of mission boundaries
             if (!CollisionUtils::isDroneFullyInBounds(output_map_, current_state.position, drone_.radius)) {
-                recordError(std::string(user_common_330371063_324976703::ErrorCodes::OUT_OF_BOUNDS), 
+                recordError(std::string(user_common_team::ErrorCodes::OUT_OF_BOUNDS), 
                             "Drone's physical body is outside the configured mission boundaries.", 
                             result, 
                             "Step " + std::to_string(step) + ": ERROR - Drone flew completely out of the mission boundaries!");
@@ -76,7 +76,7 @@ void MissionControlImpl_330371063_324976703::executeMissionLoop(common::types::M
 
         } catch (const std::exception& e) {
             result.steps = step + 1;
-            recordError(std::string(user_common_330371063_324976703::ErrorCodes::DRONE_EXCEPTION), 
+            recordError(std::string(user_common_team::ErrorCodes::DRONE_EXCEPTION), 
                         e.what(), 
                         result, 
                         "Step " + std::to_string(step) + ": EXCEPTION - " + std::string(e.what()));
@@ -85,7 +85,7 @@ void MissionControlImpl_330371063_324976703::executeMissionLoop(common::types::M
     }
 }
 
-void MissionControlImpl_330371063_324976703::finalizeMissionResult(common::types::MissionRunResult& result) {
+void MissionControlImpl_team::finalizeMissionResult(common::types::MissionRunResult& result) {
     // If we exhausted max_steps without completing or erroring.
     if (result.status == common::types::MissionRunStatus::Completed && result.steps >= mission_.max_steps) {
         result.status = common::types::MissionRunStatus::MaxSteps;
@@ -93,19 +93,19 @@ void MissionControlImpl_330371063_324976703::finalizeMissionResult(common::types
     }
 }
 
-void MissionControlImpl_330371063_324976703::saveMap(common::types::MissionRunResult& result) {
+void MissionControlImpl_team::saveMap(common::types::MissionRunResult& result) {
     // Save the output map.
     try {
         output_map_.save(output_map_file_);
     } catch (const std::exception& e) {
-        recordError(std::string(user_common_330371063_324976703::ErrorCodes::MAP_SAVE_ERROR), 
+        recordError(std::string(user_common_team::ErrorCodes::MAP_SAVE_ERROR), 
                     e.what(), 
                     result, 
                     "SAVE ERROR - " + std::string(e.what()));
     }
 }
 
-common::types::MissionRunResult MissionControlImpl_330371063_324976703::runMission() {
+common::types::MissionRunResult MissionControlImpl_team::runMission() {
     common::types::MissionRunResult result;
     result.status = common::types::MissionRunStatus::Completed;
 
@@ -124,6 +124,6 @@ common::types::MissionRunResult MissionControlImpl_330371063_324976703::runMissi
     return result;
 }
 
-REGISTER_MISSION_CONTROL(MissionControlImpl_330371063_324976703);
+REGISTER_MISSION_CONTROL(MissionControlImpl_team);
 
-} // namespace mission_control_330371063_324976703
+} // namespace mission_control_team

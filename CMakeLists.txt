@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(assignment_3 LANGUAGES CXX)
+project(autonomous_drone_system LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -20,3 +20,6 @@ target_precompile_headers(drone_common INTERFACE
 add_subdirectory(Algorithm)
 add_subdirectory(MissionControl)
 add_subdirectory(Simulator)
+
+enable_testing()
+add_subdirectory(tests)

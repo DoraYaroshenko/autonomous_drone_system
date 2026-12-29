@@ -2,7 +2,7 @@
 #include <iostream>
 
 
-namespace user_common_330371063_324976703 {
+namespace user_common_team {
 using namespace common;
 
 
@@ -60,4 +60,4 @@ void Logger::logVoxel(int x, int y, int z, common::types::VoxelOccupancy occupan
 
 
 
-} // namespace user_common_330371063_324976703
+} // namespace user_common_team

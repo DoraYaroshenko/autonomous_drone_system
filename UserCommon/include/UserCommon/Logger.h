@@ -6,7 +6,7 @@
 #include <Common/Types.h>
 
 
-namespace user_common_330371063_324976703 {
+namespace user_common_team {
 using namespace common;
 
 
@@ -36,4 +36,4 @@ private:
 
 //atomic - for primitive typesone shared variable. thread_local - each thread gets a copy, for big objects.
 
-} // namespace user_common_330371063_324976703
+} // namespace user_common_team

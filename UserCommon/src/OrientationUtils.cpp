@@ -1,7 +1,7 @@
 #include <UserCommon/OrientationUtils.h>
 #include <mp-units/systems/si/math.h>
 
-namespace user_common_330371063_324976703 {
+namespace user_common_team {
 
 using namespace common;
 
@@ -45,4 +45,4 @@ common::Orientation OrientationUtils::addOrientations(const common::Orientation&
     };
 }
 
-} // namespace user_common_330371063_324976703
+} // namespace user_common_team

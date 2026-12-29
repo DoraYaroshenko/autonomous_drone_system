@@ -8,12 +8,12 @@
 
 #include <filesystem>
 
-namespace mission_control_330371063_324976703 {
+namespace mission_control_team {
 using namespace common;
 
-class MissionControlImpl_330371063_324976703 final : public IMissionControl {
+class MissionControlImpl_team final : public IMissionControl {
 public:
-    explicit MissionControlImpl_330371063_324976703(common::MissionControlDependencies deps);
+    explicit MissionControlImpl_team(common::MissionControlDependencies deps);
 
     [[nodiscard]] common::types::MissionRunResult runMission() override;
 
@@ -31,4 +31,4 @@ private:
     bool verbose_;
 };
 
-} // namespace mission_control_330371063_324976703
+} // namespace mission_control_team

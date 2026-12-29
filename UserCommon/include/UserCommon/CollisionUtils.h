@@ -4,7 +4,7 @@
 #include <Common/Types.h>
 #include <algorithm>
 
-namespace user_common_330371063_324976703 {
+namespace user_common_team {
 using namespace common;
 
 class CollisionUtils {
@@ -68,4 +68,4 @@ public:
     }
 };
 
-} // namespace user_common_330371063_324976703
+} // namespace user_common_team

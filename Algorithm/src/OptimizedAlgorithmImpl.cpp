@@ -19,9 +19,9 @@
 #include <limits> //provides std::numeric_limits - infinity for a double, maximum possible int
 #include <tuple>
 
-namespace algorithm_330371063_324976703 {
+namespace algorithm_team {
 
-using namespace user_common_330371063_324976703;
+using namespace user_common_team;
 
 namespace {
 
@@ -204,10 +204,10 @@ Orientation scanOrientationToVoxel(const Position3D& drone_pos,
     AltitudeAngle abs_v(si::atan2(dz * cm, horiz * cm));
 
     HorizontalAngle h_diff = abs_h - drone_heading.horizontal; //difference between absolute angle of the target and drone's heading
-    h_diff = user_common_330371063_324976703::OrientationUtils::normalizeAngle180(h_diff);
+    h_diff = user_common_team::OrientationUtils::normalizeAngle180(h_diff);
 
     AltitudeAngle v_diff = abs_v - drone_heading.altitude;
-    v_diff = user_common_330371063_324976703::OrientationUtils::normalizeAngle180(v_diff);
+    v_diff = user_common_team::OrientationUtils::normalizeAngle180(v_diff);
 
     return Orientation{h_diff, v_diff};
 }
@@ -542,7 +542,7 @@ std::optional<common::types::MappingStepCommand> handleRotationStep(
     HorizontalAngle desired_h(si::atan2(dy * cm, dx * cm));
     HorizontalAngle current_h = heading.horizontal;
     HorizontalAngle h_diff = desired_h - current_h;
-    h_diff = user_common_330371063_324976703::OrientationUtils::normalizeAngle180(h_diff);
+    h_diff = user_common_team::OrientationUtils::normalizeAngle180(h_diff);
 
     double abs_diff = std::abs(h_diff.numerical_value_in(deg));
 
@@ -626,10 +626,10 @@ std::optional<common::types::MappingStepCommand> handleFollowPath(
     return std::nullopt;
 }
 
-OptimizedAlgorithmImpl_330371063_324976703::~OptimizedAlgorithmImpl_330371063_324976703() {
+OptimizedAlgorithmImpl_team::~OptimizedAlgorithmImpl_team() {
 }
 
-common::types::MappingStepCommand OptimizedAlgorithmImpl_330371063_324976703::nextStep(const common::types::DroneState& state,
+common::types::MappingStepCommand OptimizedAlgorithmImpl_team::nextStep(const common::types::DroneState& state,
                                                          const common::types::LidarScanResult* /*latest_scan*/) {
     if (!sweep_state_) {
         sweep_state_ = std::make_unique<SweepState>();
@@ -672,6 +672,6 @@ common::types::MappingStepCommand OptimizedAlgorithmImpl_330371063_324976703::ne
     }
 }
 
-REGISTER_MAPPING_ALGORITHM(OptimizedAlgorithmImpl_330371063_324976703);
+REGISTER_MAPPING_ALGORITHM(OptimizedAlgorithmImpl_team);
 
-} // namespace algorithm_330371063_324976703
+} // namespace algorithm_team

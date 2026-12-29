@@ -7,7 +7,7 @@
 #include <string>
 
 
-namespace user_common_330371063_324976703 {
+namespace user_common_team {
 using namespace common;
 
 
@@ -35,6 +35,6 @@ T get_with_check(const YAML::Node& node,
 
 
 
-} // namespace user_common_330371063_324976703
+} // namespace user_common_team
 
 //used to parse all configurations (drone, lidar, mission...)

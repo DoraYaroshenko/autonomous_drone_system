@@ -1,77 +1,94 @@
-## File Tree (Overview)
+# Autonomous Drone Simulation Framework
 
-```text
-.
-├── Algorithm/                 # Implementation of mapping algorithm
-│   ├── CMakeLists.txt
-│   ├── include/Algorithm/
-│   └── src/
-├── MissionControl/            # Implementation of the drone mission control logic
-│   ├── CMakeLists.txt
-│   ├── common_mission_control/
-│   ├── include/MissionControl/
-│   └── src/
-├── Simulator/                 # Simulation engine, multi-threading, and mocked hardware
-│   ├── CMakeLists.txt
-│   ├── common_simulator/
-│   ├── include/Simulator/
-│   └── src/
-├── common/                    # Shared interfaces across the core skeleton
-│   ├── CMakeLists.txt
-│   └── include/Common/
-├── UserCommon/                # Student-defined common utilities (logging, collisions, voxels)
-│   ├── include/UserCommon/
-│   └── src/
-├── CMakeLists.txt             # Root CMake config
-├── CMakePresets.json
-├── README.md
-├── students.txt               # Student details
-├── vcpkg-configuration.json   # vcpkg dependencies
-└── vcpkg.json
+![build](https://github.com/DoraYaroshenko/autonomous_drone_system/actions/workflows/build.yml/badge.svg)
+
+A C++20 simulator for drones that map unknown 3D environments with LiDAR.
+Mapping algorithms and mission controls are plugins (`.so` files) loaded at runtime,
+so different implementations can be compared on the same maps, in parallel.
+
+Advanced Topics in Programming, Tel Aviv University. Pair project by Dora Yaroshenko and Lilac Gil-Ad.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Sim[Simulator] -->|dlopen| MC[MissionControl .so]
+    Sim -->|dlopen| Alg[Mapping algorithm .so]
+    MC --> Drone[Drone control]
+    Drone -->|asks for next step| Alg
+    Drone --> GPS[Mock GPS] & Lidar[Mock LiDAR] & Move[Mock movement]
+    Drone -->|writes scans| Map[Output map]
+    Sim --> Cmp[Map comparison]
+    Map --> Cmp
+    Cmp --> Score[Score 0-100]
 ```
 
-## Build Instructions
+| Folder | Contents |
+|---|---|
+| `Simulator/` | Command line, plugin loading, worker threads, mock sensors, scoring |
+| `MissionControl/` | Mission control plugin: runs one mission and controls the drone |
+| `Algorithm/` | Mapping algorithm plugin: decides where to fly and scan next |
+| `common/` | Interfaces shared by the simulator and the plugins |
+| `UserCommon/` | Shared utilities: collision checks, orientation math, logging |
+| `inputs/` | Maps, drones, LiDARs and missions to run |
+| `tests/` | Unit tests and script tests |
 
-You can build the entire project at once or build each component individually using CMake presets from the **root directory**.
+## Features
 
-Because the `CMakePresets.json` file is located at the root of the project (and configuring vcpkg correctly relies on it), you should run all commands from the root folder. To build individual components, you simply specify the `--target` flag instead of navigating into their subfolders.
+- **Plugin architecture:** algorithms and mission controls register themselves when loaded with `dlopen`
+- **Two modes:** comparative (one algorithm, many mission controls) and competition (one mission control, many algorithms)
+- **Concurrent runs:** simulations run on up to N worker threads, and results don't depend on the thread count
+- **Fault isolation:** an algorithm that crashes the drone is reported as failed, and the others keep running
+- **Type-safe units:** lengths and angles use [mp-units](https://github.com/mpusz/mp-units), so mixing them up is a compile error
+- **Strict build:** `-Wall -Wextra -Werror -pedantic`
 
-**1. Configure the Project (Run once from root)**
+## Build
+
+The easiest way is the included dev container: open the folder in VS Code and run
+**Dev Containers: Reopen in Container**. Otherwise you need Linux, GCC 13, CMake, Ninja,
+and [vcpkg](https://github.com/microsoft/vcpkg) with `VCPKG_ROOT` set.
+
 ```bash
 cmake --preset default
-```
-
-**2. Build All Components**
-```bash
 cmake --build --preset default
 ```
 
-**3. Build Simulator Only**
+To build one part, add `--target simulator_team`, `--target Algorithm_team` or `--target MissionControl_team`.
+
+## Run
+
+Competition: compare all the algorithms in a folder.
+
 ```bash
-cmake --build --preset default --target simulator_330371063_324976703
+./build/default/Simulator/simulator_team -competition \
+    simulation=inputs/simulation.yaml \
+    mission_control=build/default/MissionControl/MissionControl_team.so \
+    algorithms_folder=build/default/Algorithm \
+    num_threads=4
 ```
 
-**4. Build Algorithm Only**
+Comparative: compare all the mission controls in a folder.
+
 ```bash
-cmake --build --preset default --target Algorithm_330371063_324976703
+./build/default/Simulator/simulator_team -comparative \
+    simulation=inputs/simulation.yaml \
+    mission_control_folder=build/default/MissionControl \
+    algorithm=build/default/Algorithm/Algorithm_team.so \
+    num_threads=4
 ```
 
-**5. Build Mission Control Only**
+Results are written to a new timestamped folder inside the plugin folder: a summary report,
+a detailed report for each plugin, the maps the drones built (`.npy`) and error logs.
+
+- `num_threads` is optional; the default is a single thread.
+- `-verbose` also writes every drone movement and scan to `*_drone_logs.jsonl`.
+
+## Testing
+
 ```bash
-cmake --build --preset default --target MissionControl_330371063_324976703
+ctest --test-dir build/default --output-on-failure   # GoogleTest unit tests
+bash tests/scripts/test_args.sh                      # command-line validation and exit codes
+bash tests/scripts/test_threading.sh                 # no more threads than needed (uses strace)
+bash tests/scripts/test_exceptions.sh                # a crashing algorithm doesn't affect others
+bash tests/scripts/test_race_conditions.sh           # 1-thread and 50-thread results must match
 ```
-
-## Running the Simulator
-The simulator supports two modes, which dynamically load the `MissionControl` and `Algorithm` `.so` plugins at runtime:
-
-**Comparative Run**
-```bash
-./build/default/Simulator/simulator_330371063_324976703 -comparative simulation=<sim.yaml> mission_control_folder=<folder> algorithm=<algo.so> [num_threads=<num>] [-verbose]
-```
-
-**Competition Run**
-```bash
-./build/default/Simulator/simulator_330371063_324976703 -competition simulation=<sim.yaml> mission_control=<mc.so> algorithms_folder=<folder> [num_threads=<num>] [-verbose]
-```
-
-The `-verbose` flag will cause the Mission Control to output drone movement log files named `<mission_details>_drone_logs.jsonl` under the results folder next to the output `.npy` files and `.error` logs. These can be used with our visualizations (submitted in previous assignments).

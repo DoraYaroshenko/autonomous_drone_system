@@ -15,8 +15,8 @@ using namespace common::types;
 using namespace simulator::types;
 }
 using namespace common;
-namespace user_common_330371063_324976703 {}
-using namespace user_common_330371063_324976703;
+namespace user_common_team {}
+using namespace user_common_team;
 
 namespace {
 
@@ -52,7 +52,7 @@ types::LidarScanResult MockLidar::scan(Orientation scan_orientation) const {
     }
 
     const Orientation sensor_heading = gps_.heading();
-    const Orientation center_beam_abs = ::user_common_330371063_324976703::OrientationUtils::addOrientations(scan_orientation, sensor_heading);
+    const Orientation center_beam_abs = ::user_common_team::OrientationUtils::addOrientations(scan_orientation, sensor_heading);
 
     const PhysicalLength center_distance = traceBeam(center_beam_abs);
     results.push_back(types::LidarHit{center_distance, scan_orientation});
@@ -70,8 +70,8 @@ types::LidarScanResult MockLidar::scan(Orientation scan_orientation) const {
                 horizontal_delta(horizontal_offset, config_.z_min),
                 altitude_delta(altitude_offset, config_.z_min),
             };
-            const Orientation relative_beam = ::user_common_330371063_324976703::OrientationUtils::addOrientations(scan_orientation, offset);
-            const Orientation absolute_beam = ::user_common_330371063_324976703::OrientationUtils::addOrientations(relative_beam, sensor_heading);
+            const Orientation relative_beam = ::user_common_team::OrientationUtils::addOrientations(scan_orientation, offset);
+            const Orientation absolute_beam = ::user_common_team::OrientationUtils::addOrientations(relative_beam, sensor_heading);
             const PhysicalLength distance = traceBeam(absolute_beam);
             results.push_back(types::LidarHit{distance, relative_beam});
         }
@@ -82,15 +82,14 @@ types::LidarScanResult MockLidar::scan(Orientation scan_orientation) const {
 
 PhysicalLength MockLidar::traceBeam(const Orientation& beam_orientation) const {
     const Position3D origin = gps_.position();
-    ::user_common_330371063_324976703::Direction3D dir = ::user_common_330371063_324976703::OrientationUtils::getBeamDirection(beam_orientation);
+    ::user_common_team::Direction3D dir = ::user_common_team::OrientationUtils::getBeamDirection(beam_orientation);
 
     // step based on size of the map's resolution
     const PhysicalLength step = 0.1 * map_.getMapConfig().resolution;
 
     for (PhysicalLength distance = 0.0 * cm; distance <= config_.z_max; distance += step) {
         // Computing target voxel position
-        const double distance_cm = distance.force_numerical_value_in(cm);
-        const Position3D sample = ::user_common_330371063_324976703::OrientationUtils::pointAlongBeam(origin, dir, distance);
+        const Position3D sample = ::user_common_team::OrientationUtils::pointAlongBeam(origin, dir, distance);
         if (map_.atVoxel(sample) == types::VoxelOccupancy::Occupied) {
             if (distance < config_.z_min) {
                 return 0.0 * cm;

@@ -7,7 +7,7 @@
 #include <Common/IMappingAlgorithm.h>
 #include <Common/IMutableMap3D.h>
 
-namespace mission_control_330371063_324976703 {
+namespace mission_control_team {
 using namespace common;
 
 class DroneControlImpl final : public mission_control::IDroneControl {
@@ -43,4 +43,4 @@ private:
     common::types::LidarScanResult last_scan_storage_;
 };
 
-} // namespace mission_control_330371063_324976703
+} // namespace mission_control_team
