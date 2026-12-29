@@ -10,3 +10,4 @@ add_library(MissionControl_team SHARED
 target_include_directories(MissionControl_team PRIVATE include common_mission_control/include ../UserCommon/include)
 target_link_libraries(MissionControl_team common::common)
 set_target_properties(MissionControl_team PROPERTIES PREFIX "")
+drone_warnings(MissionControl_team)

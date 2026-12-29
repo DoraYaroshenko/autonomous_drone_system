@@ -9,3 +9,5 @@ add_library(Algorithm_team SHARED
 target_include_directories(Algorithm_team PRIVATE include ../UserCommon/include)
 target_link_libraries(Algorithm_team common::common)
 set_target_properties(Algorithm_team PROPERTIES PREFIX "")
+
+drone_warnings(Algorithm_team)

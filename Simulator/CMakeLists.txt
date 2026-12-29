@@ -32,3 +32,5 @@ target_link_libraries(simulator_team common::common ${CMAKE_DL_LIBS} TinyNPY::Ti
 
 # Export symbols for dynamic plugins
 set_target_properties(simulator_team PROPERTIES ENABLE_EXPORTS TRUE)
+
+drone_warnings(simulator_team)

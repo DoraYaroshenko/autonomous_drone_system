@@ -89,7 +89,6 @@ PhysicalLength MockLidar::traceBeam(const Orientation& beam_orientation) const {
 
     for (PhysicalLength distance = 0.0 * cm; distance <= config_.z_max; distance += step) {
         // Computing target voxel position
-        const double distance_cm = distance.force_numerical_value_in(cm);
         const Position3D sample = ::user_common_team::OrientationUtils::pointAlongBeam(origin, dir, distance);
         if (map_.atVoxel(sample) == types::VoxelOccupancy::Occupied) {
             if (distance < config_.z_min) {

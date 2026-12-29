@@ -40,7 +40,7 @@ namespace {
         lidar.z_min = z_min * cm;
         lidar.z_max = z_max * cm;
         lidar.d = get_with_check<double>(lc, "d_cm", 1.0, [](const double& v){ return v > 0.0; }, "d_cm must be > 0") * cm;
-        lidar.fov_circles = get_with_check<std::size_t>(lc, "fov_circles", 2, [](const std::size_t& v){ return true; }, ""); // can be 0
+        lidar.fov_circles = get_with_check<std::size_t>(lc, "fov_circles", 2, [](const std::size_t&){ return true; }, ""); // can be 0
         return lidar;
     }
 
@@ -50,7 +50,7 @@ namespace {
         YAML::Node mc = config["mission_config"];
 
         common::types::MissionConfigData mission;
-        mission.max_steps = get_with_check<std::size_t>(mc, "max_steps", 2500, [](const std::size_t& v){ return true; }, "");
+        mission.max_steps = get_with_check<std::size_t>(mc, "max_steps", 2500, [](const std::size_t&){ return true; }, "");
         mission.gps_resolution = get_with_check<double>(mc, "gps_resolution_cm", 1.0, [](const double& v){ return v > 0.0; }, "gps_resolution_cm must be > 0") * cm;
         mission.output_mapping_resolution_factor = get_with_default<double>(mc, "output_mapping_resolution_factor", 1.0);
 
