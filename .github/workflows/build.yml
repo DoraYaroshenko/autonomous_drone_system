@@ -1,0 +1,52 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      VCPKG_ROOT: ${{ github.workspace }}/vcpkg
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install build tools
+        run: sudo apt-get update && sudo apt-get install -y ninja-build strace
+
+      - name: Cache vcpkg packages
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/vcpkg
+          key: vcpkg-${{ runner.os }}-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json') }}
+
+      - name: Set up vcpkg
+        run: |
+          git clone https://github.com/microsoft/vcpkg "$VCPKG_ROOT"
+          "$VCPKG_ROOT/bootstrap-vcpkg.sh" -disableMetrics
+
+      - name: Configure and build
+        run: |
+          cmake --preset default
+          cmake --build --preset default
+
+      - name: Unit tests
+        run: ctest --test-dir build/default --output-on-failure
+
+      - name: Command-line arguments
+        run: bash tests/scripts/test_args.sh
+
+      - name: Thread count
+        run: bash tests/scripts/test_threading.sh
+
+      - name: Fault isolation
+        run: bash tests/scripts/test_exceptions.sh
+
+      - name: Race conditions
+        run: bash tests/scripts/test_race_conditions.sh
