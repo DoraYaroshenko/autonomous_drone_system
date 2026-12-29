@@ -13,8 +13,8 @@ mkdir -p $TEST_DIR
 
 # 2. Copy exactly 2 algorithms into this directory to simulate 2 tasks
 # We use the existing built algorithms.
-cp build/default/Algorithm/Algorithm_Simple_330371063_324976703.so $TEST_DIR/
-cp build/default/Algorithm/Algorithm_Const_330371063_324976703.so $TEST_DIR/
+cp build/default/Algorithm/Algorithm_Simple_team.so $TEST_DIR/
+cp build/default/Algorithm/Algorithm_Const_team.so $TEST_DIR/
 
 echo "Copied 2 algorithms into $TEST_DIR."
 echo ""
@@ -26,10 +26,10 @@ echo ""
 # 3. Run the simulator using the small simulation composition we created,
 # with num_threads=10. We use strace to count how many clone/clone3 calls are made 
 # to see exactly how many threads the OS spawned.
-strace -f -e clone,clone3 ./build/default/Simulator/simulator_330371063_324976703 \
+strace -f -e clone,clone3 ./build/default/Simulator/simulator_team \
   -competition \
   simulation=inputs/test_threads_sim.yaml \
-  mission_control=build/default/MissionControl/MissionControl_330371063_324976703.so \
+  mission_control=build/default/MissionControl/MissionControl_team.so \
   algorithms_folder=$TEST_DIR \
   num_threads=10 2>&1 | grep -E "clone|clone3"
 

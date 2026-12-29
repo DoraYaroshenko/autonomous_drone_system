@@ -10,8 +10,8 @@ set -e
 # Default simulation file if not provided
 SIM_FILE=${1:-inputs/simulation.yaml}
 ALGO_SRC="build/default/Algorithm"
-MC_SO="build/default/MissionControl/MissionControl_330371063_324976703.so"
-SIM_EXE="./build/default/Simulator/simulator_330371063_324976703"
+MC_SO="build/default/MissionControl/MissionControl_team.so"
+SIM_EXE="./build/default/Simulator/simulator_team"
 
 TEST_DIR="test_algos_race"
 rm -rf $TEST_DIR

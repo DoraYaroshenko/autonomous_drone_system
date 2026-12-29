@@ -11,14 +11,14 @@ namespace {
 using namespace common;
 
 void checkMoveSafety(const IMap3D& map, const Position3D& pos, PhysicalLength radius) {
-    if (!user_common_330371063_324976703::CollisionUtils::isDroneFullyInBounds(map, pos, radius)) {
+    if (!user_common_team::CollisionUtils::isDroneFullyInBounds(map, pos, radius)) {
         throw std::runtime_error("Collision detected: Drone went out of bounds");
     }
     
     PhysicalLength res = map.getMapConfig().resolution;
 
     bool collided = false;
-    user_common_330371063_324976703::CollisionUtils::forEachVoxelInDroneSphere(pos, radius, res, [&](const Position3D& p) {
+    user_common_team::CollisionUtils::forEachVoxelInDroneSphere(pos, radius, res, [&](const Position3D& p) {
         if (map.isInBounds(p)) {
             auto v = map.atVoxel(p);
             if (v == common::types::VoxelOccupancy::Occupied || 
@@ -76,8 +76,8 @@ using namespace common::types;
 using namespace simulator::types;
 }
 using namespace common;
-namespace user_common_330371063_324976703 {}
-using namespace user_common_330371063_324976703;
+namespace user_common_team {}
+using namespace user_common_team;
 
 MockMovement::MockMovement(MockGPS& gps, const common::IMap3D& hidden_map, common::PhysicalLength drone_radius) 
     : gps_(gps), hidden_map_(hidden_map), drone_radius_(drone_radius) {}

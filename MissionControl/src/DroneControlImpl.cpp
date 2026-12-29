@@ -5,10 +5,10 @@
 #include <utility>
 #include <string>
 
-namespace mission_control_330371063_324976703 {
+namespace mission_control_team {
 using namespace common;
 
-using namespace user_common_330371063_324976703;
+using namespace user_common_team;
 
 /*
  * Responsibility Division between Algorithm and Drone Control:
@@ -211,4 +211,4 @@ common::types::DroneState DroneControlImpl::state() const {
     return common::types::DroneState{gps_.position(), gps_.heading(), step_index_};
 }
 
-} // namespace mission_control_330371063_324976703
+} // namespace mission_control_team

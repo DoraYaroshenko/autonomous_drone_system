@@ -4,7 +4,7 @@
 #include <iomanip>
 #include <sstream>
 
-namespace user_common_330371063_324976703 {
+namespace user_common_team {
 
 std::string TimeUtils::generate_iso_timestamp() {
     auto now = std::chrono::system_clock::now();
@@ -39,4 +39,4 @@ std::string TimeUtils::generate_folder_timestamp() {
     return time_ss.str();
 }
 
-} // namespace user_common_330371063_324976703
+} // namespace user_common_team

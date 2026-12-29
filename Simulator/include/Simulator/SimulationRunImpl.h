@@ -22,8 +22,8 @@ using namespace common::types;
 using namespace simulator::types;
 }
 using namespace common;
-namespace user_common_330371063_324976703 {}
-using namespace user_common_330371063_324976703;
+namespace user_common_team {}
+using namespace user_common_team;
 
 class SimulationRunImpl final : public ISimulationRun {
 public:

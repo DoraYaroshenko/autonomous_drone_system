@@ -3,7 +3,7 @@
 #include <algorithm>
 
 
-namespace user_common_330371063_324976703 {
+namespace user_common_team {
 using namespace common;
 
 
@@ -57,4 +57,4 @@ bool CollisionUtils::isDroneFullyInBounds(const IMap3D& map, const Position3D& p
 
 
 
-} // namespace user_common_330371063_324976703
+} // namespace user_common_team

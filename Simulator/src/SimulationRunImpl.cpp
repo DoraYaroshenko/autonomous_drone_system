@@ -18,8 +18,8 @@ using namespace common::types;
 using namespace simulator::types;
 }
 using namespace common;
-namespace user_common_330371063_324976703 {}
-using namespace user_common_330371063_324976703;
+namespace user_common_team {}
+using namespace user_common_team;
 
 SimulationRunImpl::SimulationRunImpl(std::unique_ptr<const IMap3D> hidden_map,
                                      std::unique_ptr<IMutableMap3D> output_map,
@@ -84,7 +84,7 @@ types::SimulationResult SimulationRunImpl::run() {
         
         types::MissionRunResult error_result;
         error_result.status = types::MissionRunStatus::Error;
-        error_result.errors.push_back(types::ErrorRef{std::string(::user_common_330371063_324976703::ErrorCodes::MISSION_EXCEPTION), e.what()});
+        error_result.errors.push_back(types::ErrorRef{std::string(::user_common_team::ErrorCodes::MISSION_EXCEPTION), e.what()});
         result.mission_results.push_back(std::move(error_result));
     }
 

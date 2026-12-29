@@ -6,7 +6,7 @@
 #include <limits>
 
 
-namespace user_common_330371063_324976703 {
+namespace user_common_team {
 using namespace common;
 
 
@@ -148,4 +148,4 @@ void ScanResultToVoxels::applyToMap(IMutableMap3D& output_map,
 
 
 
-} // namespace user_common_330371063_324976703
+} // namespace user_common_team

@@ -26,8 +26,8 @@
 void print_usage_and_exit(const std::string& error_msg) { //explains the user how to write command correctly
     std::cerr << "Error: " << error_msg << "\n";
     std::cerr << "Usage:\n";
-    std::cerr << "  Comparative run: simulator_<submitter_ids> -comparative simulation=<sim.yaml> mission_control_folder=<folder> algorithm=<algo.so> [num_threads=<num>] [-verbose]\n";
-    std::cerr << "  Competition run: simulator_<submitter_ids> -competition simulation=<sim.yaml> mission_control=<mc.so> algorithms_folder=<folder> [num_threads=<num>] [-verbose]\n";
+    std::cerr << "  Comparative run: simulator_team -comparative simulation=<sim.yaml> mission_control_folder=<folder> algorithm=<algo.so> [num_threads=<num>] [-verbose]\n";
+    std::cerr << "  Competition run: simulator_team -competition simulation=<sim.yaml> mission_control=<mc.so> algorithms_folder=<folder> [num_threads=<num>] [-verbose]\n";
     std::exit(1);
 }
 
@@ -163,7 +163,7 @@ ParsedArgs parse_arguments(int argc, char** argv) {
             print_usage_and_exit("No .so files found in mission_control_folder: " + mc_folder.string());
         }
         
-        parsed.output_base_dir = mc_folder / ("comparative_results_" + user_common_330371063_324976703::TimeUtils::generate_folder_timestamp());
+        parsed.output_base_dir = mc_folder / ("comparative_results_" + user_common_team::TimeUtils::generate_folder_timestamp());
     } else {
         if (parsed.raw_args.count("mission_control_folder") || parsed.raw_args.count("algorithm")) {
             print_usage_and_exit("Unsupported arguments for competition mode.");
@@ -191,7 +191,7 @@ ParsedArgs parse_arguments(int argc, char** argv) {
             print_usage_and_exit("No .so files found in algorithms_folder: " + algo_folder.string());
         }
 
-        parsed.output_base_dir = algo_folder / ("competition_" + user_common_330371063_324976703::TimeUtils::generate_folder_timestamp());
+        parsed.output_base_dir = algo_folder / ("competition_" + user_common_team::TimeUtils::generate_folder_timestamp());
     }
 
     return parsed;
@@ -444,7 +444,7 @@ void execute_tasks(std::vector<GlobalRunTask>& global_tasks, int num_threads) {
                 error_result.mission_results.push_back(simulator::types::MissionRunResult{
                     simulator::types::MissionRunStatus::Error,
                     0,
-                    {simulator::types::ErrorRef{std::string(::user_common_330371063_324976703::ErrorCodes::SIMULATION_RUN_ERROR), e.what()}}
+                    {simulator::types::ErrorRef{std::string(::user_common_team::ErrorCodes::SIMULATION_RUN_ERROR), e.what()}}
                 });
                 task.plugin_run->results[task.result_index] = std::move(error_result);
             }
@@ -468,7 +468,7 @@ void generate_reports(std::vector<PluginRun>& plugin_runs,
                       const YAML::Node& config,
                       const ParsedArgs& parsed_args,
                       const std::vector<std::string>& failed_plugins) {
-    std::string run_time = user_common_330371063_324976703::TimeUtils::generate_iso_timestamp();
+    std::string run_time = user_common_team::TimeUtils::generate_iso_timestamp();
     std::map<std::string, simulator::types::SimulationManagerReport> reports;
 
     for (auto& pr : plugin_runs) {

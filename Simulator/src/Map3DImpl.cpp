@@ -16,8 +16,8 @@ using namespace common::types;
 using namespace simulator::types;
 }
 using namespace common;
-namespace user_common_330371063_324976703 {}
-using namespace user_common_330371063_324976703;
+namespace user_common_team {}
+using namespace user_common_team;
 
 namespace {
 
@@ -165,7 +165,7 @@ void Map3DImpl::set(const Position3D& pos, types::VoxelOccupancy value) { //modi
 
     auto logIfChanged = [ix, iy, iz, value, raw_value](int current_val) {
         if (current_val != raw_value) {
-            ::user_common_330371063_324976703::Logger::logVoxel(ix, iy, iz, value);
+            ::user_common_team::Logger::logVoxel(ix, iy, iz, value);
         }
     };
 

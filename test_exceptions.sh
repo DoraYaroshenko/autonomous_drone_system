@@ -116,7 +116,7 @@ else
 fi
 
 # We check if the error was logged in the Faulty algorithm's error_log.txt
-FAULTY_ERR_LOG="$COMP_DIR/Algorithm_Faulty_330371063_324976703/run_0/error_log.txt"
+FAULTY_ERR_LOG="$COMP_DIR/Algorithm_Faulty_team/run_0/error_log.txt"
 if [ -f "$FAULTY_ERR_LOG" ]; then
     if grep -q "Collision detected:" "$FAULTY_ERR_LOG"; then
         echo "SUCCESS: 'Collision detected:' found in Faulty algorithm's error_log.txt."
@@ -129,8 +129,8 @@ else
 fi
 
 # We check if Optimized algorithm completed without error log (if it exists)
-OPT_ERR_LOG="$COMP_DIR/Algorithm_Optimized_330371063_324976703/run_0/error_log.txt"
-if [ -d "$COMP_DIR/Algorithm_Optimized_330371063_324976703" ]; then
+OPT_ERR_LOG="$COMP_DIR/Algorithm_Optimized_team/run_0/error_log.txt"
+if [ -d "$COMP_DIR/Algorithm_Optimized_team" ]; then
     if [ -f "$OPT_ERR_LOG" ]; then
         if grep -q "Collision detected:" "$OPT_ERR_LOG"; then
             echo "FAIL: Optimized algorithm unexpectedly threw a collision exception!"

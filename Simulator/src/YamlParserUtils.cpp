@@ -9,7 +9,7 @@
 #include <iostream>
 
 using namespace common;
-using namespace user_common_330371063_324976703;
+using namespace user_common_team;
 
 namespace simulator {
 

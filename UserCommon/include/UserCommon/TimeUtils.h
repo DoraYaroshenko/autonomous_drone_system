@@ -2,7 +2,7 @@
 
 #include <string>
 
-namespace user_common_330371063_324976703 {
+namespace user_common_team {
 
 class TimeUtils {
 public:
@@ -10,4 +10,4 @@ public:
     static std::string generate_folder_timestamp();
 };
 
-} // namespace user_common_330371063_324976703
+} // namespace user_common_team
