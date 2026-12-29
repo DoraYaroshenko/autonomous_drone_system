@@ -20,3 +20,6 @@ target_precompile_headers(drone_common INTERFACE
 add_subdirectory(Algorithm)
 add_subdirectory(MissionControl)
 add_subdirectory(Simulator)
+
+enable_testing()
+add_subdirectory(tests)
