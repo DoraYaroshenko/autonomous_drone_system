@@ -1,5 +1,0 @@
-drone_config:
-  radius_cm: 10
-  max_rotate_deg: 45
-  max_advance_cm: 100
-  max_elevate_cm: 50

@@ -1,7 +1,0 @@
-simulation_config:
-  map_filename: "./map/pillar_with_boundary_20x20x40.npy"
-  map_resolution_cm: 10
-  initial_drone_position:
-    x_cm: 50
-    y_cm: 50
-    height_cm: 100
